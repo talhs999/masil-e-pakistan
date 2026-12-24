@@ -44,7 +44,7 @@ export default function OfficerDeskPage() {
   const [backendMode, setBackendMode] = useState<'supabase' | 'local'>('local');
   const [viewerRole, setViewerRole] = useState<'public' | 'officer' | 'admin'>('public');
   const [officerDepartment, setOfficerDepartment] = useState<OfficerDepartment>('all');
-  const [passcodeRequired, setPasscodeRequired] = useState(false);
+  const [passcodeRequired, setPasscodeRequired] = useState(true);
   const [deskPasscode, setDeskPasscode] = useState('');
   const [role, setRole] = useState<string>('');
   const [showRolePicker, setShowRolePicker] = useState(true);
@@ -378,7 +378,7 @@ export default function OfficerDeskPage() {
         {viewerRole === 'public' || showRolePicker ? (
           <div className="home-grid">
             <section className="white-card">
-              <h2 style={{ marginTop: 0, fontSize: 19 }}>Demo workspace sign-in</h2>
+              <h2 style={{ marginTop: 0, fontSize: 19 }}>Officer and admin sign-in</h2>
               <p style={{ color: 'var(--muted)', fontSize: 14 }}>
                 Issues a server-signed <code>HttpOnly</code> role session cookie for local judging.
                 Unauthenticated API calls to officer/admin endpoints are rejected with{' '}
@@ -390,7 +390,7 @@ export default function OfficerDeskPage() {
                   <input
                     id="desk-passcode"
                     type="password"
-                    placeholder="Enter DESK_PASSCODE..."
+                    placeholder="Enter your role passcode"
                     value={deskPasscode}
                     onChange={(e) => setDeskPasscode(e.target.value)}
                   />

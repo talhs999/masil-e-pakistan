@@ -9,6 +9,11 @@ import {
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+function localDemoEnabled() {
+  return process.env.NODE_ENV === 'development' && process.env.ENABLE_DEMO_DESK === 'true'
+    && !process.env.DESK_PASSCODE && !process.env.ADMIN_PASSCODE;
+}
+
 export async function GET() {
   const cookieStore = await cookies();
   const session = verifyDeskCookieValue(cookieStore.get('saaf_desk_role')?.value);
@@ -17,7 +22,7 @@ export async function GET() {
       role: session.role,
       label: session.label,
       department: session.department,
-      passcodeRequired: Boolean(process.env.DESK_PASSCODE),
+      passcodeRequired: !localDemoEnabled(),
     },
     { headers: { 'Cache-Control': 'no-store' } }
   );
@@ -32,22 +37,15 @@ export async function POST(req: Request) {
       passcode?: string;
     };
 
-    if (process.env.ENABLE_DEMO_DESK === 'false' && !process.env.DESK_PASSCODE) {
-      return NextResponse.json(
-        { error: 'Demo Officer Desk sign-in is disabled in this environment.' },
-        { status: 403 }
-      );
-    }
-
-    const requiredPasscode = process.env.DESK_PASSCODE;
-    if (requiredPasscode && body.passcode !== requiredPasscode) {
-      return NextResponse.json(
-        { error: 'Valid Officer Desk passcode is required.' },
-        { status: 401 }
-      );
-    }
-
     const targetRole = body.role === 'admin' ? 'admin' : 'officer';
+    const requiredPasscode = targetRole === 'admin' ? process.env.ADMIN_PASSCODE : process.env.DESK_PASSCODE;
+    if (!requiredPasscode && !localDemoEnabled()) {
+      return NextResponse.json({ error: 'Access for this role is not configured.' }, { status: 403 });
+    }
+    if (requiredPasscode && body.passcode !== requiredPasscode) {
+      return NextResponse.json({ error: 'Incorrect passcode for this role.' }, { status: 401 });
+    }
+
     const label =
       typeof body.label === 'string' && body.label.trim()
         ? body.label.trim().slice(0, 80)
@@ -56,6 +54,9 @@ export async function POST(req: Request) {
           : 'Sanitation Officer';
     const department = inferDepartmentFromLabel(targetRole, label, body.department);
 
+    if (targetRole === 'officer' && department === 'all') {
+      return NextResponse.json({ error: 'Choose an officer department.' }, { status: 400 });
+    }
     const token = signDeskCookieValue(targetRole, label, department);
     const res = NextResponse.json({ role: targetRole, label, department });
     res.cookies.set('saaf_desk_role', token, {

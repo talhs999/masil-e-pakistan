@@ -15,6 +15,9 @@ const reportsFile = path.join(dataDir, 'reports.json');
 const orgsFile = path.join(dataDir, 'orgs.json');
 
 function ensureDir() {
+  if (process.env.VERCEL === '1') {
+    throw new StoreError('Persistent storage unavailable for this operation. Check Supabase configuration.', 503);
+  }
   mkdirSync(dataDir, { recursive: true });
 }
 
@@ -852,7 +855,6 @@ export async function mutateOrg(
   viewerRole: ViewerRole = 'public'
 ): Promise<OrganizationRecord[]> {
   const action = String(body.action || '');
-  const orgs = readLocalOrgs();
 
   if (action === 'register') {
     const name = validateText(body.name, 'organization name', 100);
@@ -871,6 +873,7 @@ export async function mutateOrg(
       if (!error) return listOrgs(viewerRole);
     }
 
+    const orgs = readLocalOrgs();
     orgs.unshift({
       id: randomUUID(),
       name,
@@ -893,6 +896,7 @@ export async function mutateOrg(
       const { error } = await supabase.from('organizations').update({ status }).eq('id', id);
       if (!error) return listOrgs(viewerRole);
     }
+    const orgs = readLocalOrgs();
     const target = orgs.find((o) => o.id === id);
     if (!target) throw new StoreError('Organization application not found.', 404);
     target.status = status;
