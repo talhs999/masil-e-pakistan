@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
@@ -10,7 +11,11 @@ import {
 import { EMERGENCY_TYPES, ISSUE_TYPES } from './karachi';
 import type { ClientReport, IssueType, OrganizationRecord, ReportRecord } from './types';
 
-const dataDir = process.env.SAAF_DATA || path.join(process.cwd(), '.saaf-data');
+const dataDir =
+  process.env.SAAF_DATA ||
+  (process.env.VERCEL
+    ? path.join(os.tmpdir(), 'masail-saaf-data')
+    : path.join(process.cwd(), '.saaf-data'));
 const reportsFile = path.join(dataDir, 'reports.json');
 const orgsFile = path.join(dataDir, 'orgs.json');
 
