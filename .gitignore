@@ -1,0 +1,8 @@
+.saaf-data/
+.next/
+.test-dist/
+node_modules/
+.env
+.env.local
+.env.*.local
+out/

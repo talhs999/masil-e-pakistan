@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": ".test-dist",
+    "rootDir": "."
+  },
+  "include": [
+    "src/lib/types.ts",
+    "src/lib/roles.ts",
+    "src/lib/auth.ts",
+    "src/lib/dialog.ts",
+    "src/lib/karachi.ts",
+    "src/lib/location.ts",
+    "src/lib/aiAssistant.ts",
+    "src/lib/photoAuthenticity.ts",
+    "src/lib/photoVerify.ts",
+    "src/lib/places.ts",
+    "src/lib/reportDraft.ts",
+    "src/lib/store.ts",
+    "src/lib/weather.ts",
+    "tests/regression.test.ts"
+  ]
+}
