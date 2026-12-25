@@ -1,6 +1,6 @@
 # Masail-e-Pakistan — Saaf Karachi Challenge
 
-Live: https://masil-e-pakistan.vercel.app  ## Demo Video Watch the 2-minute demo (report to resolution, officer desk, AI bot, admin approval): [Masail-e-Pakistan Demo Video](https://github.com/talhs999/masil-e-pakistan/blob/main/382c6aaaae17313e040ed3ce86347d1325a76a75b6f7781bcf6aadffac4059df.mp4)
+Live: https://masil-e-pakistan.vercel.app  ## Demo Video Watch the 2-minute demo (report to resolution, officer desk, AI bot, admin approval): [Masail-e-Pakistan Demo Video](https://github.com/talhs999/masil-e-pakistan/raw/refs/heads/main/masail-e-pakistan-demo.mp4)
 
 Citizens report garbage, water leaks, standing water, sewerage and emergencies with a photo and map pin. Officers verify before/after evidence from the Officer Desk; a Platform Admin moderates reports and approves organizations. Built for the Saylani Hackathon (Task 4: Saaf Karachi).
 
