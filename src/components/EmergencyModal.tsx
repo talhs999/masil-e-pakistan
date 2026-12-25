@@ -21,7 +21,7 @@ export default function EmergencyModal({ open, onClose, onLogIncident }: Emergen
         <div>
           <h2 id="em-title">Emergency help</h2>
           <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--muted)' }}>
-            Tap Call to open your phone dialler immediately. No sign-in or photo required.
+            Tap Call to open your phone dialler immediately. No sign-in or photo required.<br />Police 15 · Rescue 1122 · Fire 16 · Ambulance 115 · Edhi 1020 · Chhipa 1021
           </p>
         </div>
         <button type="button" className="btn btn-sm" onClick={onClose} aria-label="Close">
