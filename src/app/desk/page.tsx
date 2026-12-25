@@ -350,8 +350,8 @@ export default function OfficerDeskPage() {
                   disabled={busy}
                   onClick={() =>
                     isAdmin
-                      ? signInDeskRole('officer', 'Gulshan Clean Team · Sanitation')
-                      : signInDeskRole('admin', 'Platform Admin')
+                      ? setShowRolePicker(true)
+                      : setShowRolePicker(true)
                   }
                 >
                   <ShieldCheck size={14} /> {isAdmin ? 'Officer review view' : 'Admin approvals'}
@@ -526,7 +526,7 @@ export default function OfficerDeskPage() {
           <div style={{ display: 'grid', gap: 20 }}>
             <section className="white-card">
               <h2 style={{ marginTop: 0, fontSize: 19 }}>
-                Report Moderation &amp; Admin Delete (Proof Required)
+                Platform overview</h2><p style={{ margin: '0 0 14px', fontSize: 14, color: '#4b5563' }}>{reports.length} total reports · {reports.filter((r) => r.stage === 'Open').length} Open · {reports.filter((r) => r.stage === 'In progress').length} In progress · {orgs.length} organizations ({orgs.filter((o) => o.status === 'Approved').length} Approved, {orgs.filter((o) => o.status === 'Pending').length} Pending)</p><h2 style={{ marginTop: 0, fontSize: 19 }}>Report Moderation &amp; Admin Delete (Proof Required)
               </h2>
               <p style={{ margin: '0 0 14px', fontSize: 13.5, color: '#64786f' }}>
                 Fake ya spam reports sirf <strong>Platform Admin</strong> delete kar sakta hai.
